@@ -1,6 +1,8 @@
 import pandas as pd
 import streamlit as st
 
+st.set_page_config(layout="wide")
+
 st.title("Customer Management Page")
 col1, col2= st.columns(2)
  
@@ -15,6 +17,7 @@ with col1:
                 "Address": [address]
             })
             customer.to_csv("Customer.csv", index=False)
+            st.success("Added successfully")
  
 with col2:
     try:
